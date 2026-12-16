@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>No</title>
+<meta name="description" content="Press the button and it says no in 147 languages.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20420%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22rg%22%20cx%3D%22.38%22%20cy%3D%22.26%22%20r%3D%22.8%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff5148%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23ee0d19%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c4000c%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22218%22%20r%3D%22198%22%20fill%3D%22%238c0009%22/%3E%3Cg%20class%3D%22cap%22%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22198%22%20r%3D%22198%22%20fill%3D%22url%28%23rg%29%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22257%22%20text-anchor%3D%22middle%22%20font-family%3D%22Rubik%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%22168%22%20letter-spacing%3D%22-5%22%20fill%3D%22%23fff%22%3ENo%3C/text%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--r:#e3000f;--t:#e3000f}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%}
+body{background:#fff;color:#111;font:500 17px/1.35 Rubik,Arial,"Noto Sans",sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:0;background:none}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+[hidden]{display:none!important}
+.k{background:#f0f0f0;border:0;border-radius:14px;min-height:50px;padding:0 16px;font-weight:700}
+.red{background:var(--r);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{display:flex;justify-content:space-between;padding:8px 10px}
+header button{min-height:48px;padding:0 12px;font-weight:700}
+main{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,4vh,36px)}
+#b{padding:0;width:min(74vw,52vh,440px);border-radius:50%;user-select:none;-webkit-user-select:none}
+#b svg{display:block;width:100%}
+.cap{transition:transform .08s}
+#b:active .cap,#b.down .cap{transform:translateY(20px)}
+#say{text-align:center;height:104px;padding:0 16px;max-width:100%}
+#w{font-weight:900;font-size:clamp(36px,11vw,56px);line-height:1.2;color:var(--t);white-space:nowrap}
+#l{color:#555}
+footer{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;width:min(480px,100%);margin:auto;padding:10px 16px 20px}
+#pick{text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog{margin:auto;width:min(480px,calc(100vw - 24px));max-height:calc(100% - 24px);border:0;border-radius:22px;padding:18px;background:#fff;color:#111}
+dialog::backdrop{background:#0008}
+.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.h h2{font-size:24px;font-weight:900}
+input.k{width:100%}
+#ld{height:min(640px,calc(100% - 24px))}#ld[open]{display:flex;flex-direction:column}
+#res{flex:1;overflow-y:auto;margin-top:10px}
+#res button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:52px;border-radius:10px;text-align:start;padding:4px 10px}
+#res b{color:var(--t);font-size:20px;font-weight:700;text-align:right}
+#res small{display:block;font-size:14px;color:#555}
+#res .on,#res button:hover{background:#f0f0f0}
+#res p{padding:16px 10px}
+#adds{display:grid;gap:10px;margin:10px 0}
+#fl{width:100%}
+#msg,#am{min-height:24px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #ddd;padding:12px 0}
+.row input{flex:1 1 100%}.row button{flex:1 1 auto;padding:0 10px}.row select{flex:1 1 100%}.row span{flex:1 1 100%;font-weight:700}
+#pub{margin:12px 0}#dl{width:100%;margin-top:10px}
+#af{display:flex;gap:8px}#af input{flex:1}
+</style>
+</head>
+<body>
+<header><button id="ab">Admin</button><button id="mb">My nos</button></header>
+<main><button id="b" aria-label="No"><svg viewBox="0 0 400 420" aria-hidden="true"><defs><radialGradient id="rg" cx=".38" cy=".26" r=".8"><stop offset="0" stop-color="#ff5148"/><stop offset=".45" stop-color="#ee0d19"/><stop offset="1" stop-color="#c4000c"/></radialGradient></defs><circle cx="200" cy="218" r="198" fill="#8c0009"/><g class="cap"><circle cx="200" cy="198" r="198" fill="url(#rg)"/><text x="200" y="257" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="900" font-size="168" letter-spacing="-5" fill="#fff">No</text></g></svg></button><div id="say" aria-live="polite"><p id="w" dir="auto"></p><p id="l"></p></div></main>
+<footer><button id="pick" class="k" aria-haspopup="dialog">Random</button><select id="who" class="k" aria-label="Voice"></select></footer>
+
+<dialog id="ld" aria-label="Choose a language"><div class="h"><h2>Language</h2><button class="k x">Close</button></div>
+<input id="q" class="k" type="search" placeholder="Search" aria-label="Search for a language or country" autocomplete="off" spellcheck="false"><div id="res"></div></dialog>
+
+<dialog id="md" aria-label="My nos"><div class="h"><h2>My nos</h2><button class="k x">Done</button></div>
+<select id="fl" class="k" aria-label="Language of the new recording"></select>
+<div id="adds"><button id="rec" class="k red" hidden>Record</button><button id="cap" class="k red" hidden>Record</button><button id="add" class="k">Add a sound file</button></div>
+<input id="f1" type="file" accept="audio/*" capture hidden><input id="f2" type="file" accept="audio/*,video/mp4,video/webm,.m4a,.mp3,.wav,.ogg" hidden>
+<p id="msg" role="status"></p><div id="rows"></div></dialog>
+
+<dialog id="ad" aria-label="Admin"><div class="h"><h2>Admin</h2><button class="k x">Close</button></div>
+<form id="af"><input id="pi" class="k" type="password" inputmode="numeric" placeholder="Code" aria-label="Admin code" autocomplete="off"><button class="k red">Enter</button></form>
+<p id="am" role="status"></p><div id="on" hidden><div id="offs"></div><div id="pub" hidden><p>To publish your changes for everyone, download this file and upload it to your GitHub repository, replacing the old one.</p><button id="dl" class="k red">Download official.js</button></div><button id="out" class="k">Leave admin</button></div></dialog>
+<script>window.CLIPS=[["No","English",["en"]],["לא","Hebrew",["he","iw"]],["لا","Arabic",["ar"]],["Нет","Russian",["ru"]],["No","Spanish",["es"]],["Non","French",["fr"]],["Nein","German",["de"]],["No","Italian",["it"]],["Não","Portuguese",["pt"]],["Nee","Dutch",["nl"]],["いいえ","Japanese",["ja"]],["不","Mandarin Chinese",["zh-cn","zh-tw","cmn"]],["唔係","Cantonese",["zh-hk","yue"]],["아니요","Korean",["ko"]],["नहीं","Hindi",["hi"]],["না","Bengali",["bn"]],["نہیں","Urdu",["ur"]],["ਨਹੀਂ","Punjabi",["pa"]],["ના","Gujarati",["gu"]],["नाही","Marathi",["mr"]],["होइन","Nepali",["ne"]],["නැහැ","Sinhala",["si"]],["இல்லை","Tamil",["ta"]],["కాదు","Telugu",["te"]],["ಇಲ್ಲ","Kannada",["kn"]],["ഇല്ല","Malayalam",["ml"]],["ନା","Odia",["or"]],["নহয়","Assamese",["as"]],["ना","Konkani",["kok"]],["न","Sanskrit",["sa"]],["نه","Persian",["fa"]],["نه","Pashto",["ps"]],["Na","Kurdish",["ku"]],["Не","Tajik",["tg"]],["Hayır","Turkish",["tr"]],["Xeyr","Azerbaijani",["az"]],["Жоқ","Kazakh",["kk"]],["Жок","Kyrgyz",["ky"]],["Yoʻq","Uzbek",["uz"]],["Ýok","Turkmen",["tk"]],["Юк","Tatar",["tt"]],["Юҡ","Bashkir",["ba"]],["ياق","Uyghur",["ug"]],["Ҫук","Chuvash",["cv"]],["Үгүй","Mongolian",["mn"]],["Ні","Ukrainian",["uk"]],["Не","Belarusian",["be"]],["Не","Bulgarian",["bg"]],["Не","Macedonian",["mk"]],["Не","Serbian",["sr"]],["Ne","Croatian",["hr"]],["Ne","Bosnian",["bs"]],["Ne","Slovenian",["sl"]],["Ne","Czech",["cs"]],["Nie","Slovak",["sk"]],["Nie","Polish",["pl"]],["Ne","Lithuanian",["lt"]],["Nē","Latvian",["lv"]],["Nā","Latgalian",["ltg"]],["Ei","Estonian",["et"]],["Ei","Finnish",["fi"]],["Ii","Northern Sami",["se"]],["Nem","Hungarian",["hu"]],["Nu","Romanian",["ro"]],["Όχι","Greek",["el"]],["Οὔ","Ancient Greek",["grc"]],["Non","Latin",["la"]],["Jo","Albanian",["sq"]],["Le","Maltese",["mt"]],["Ոչ","Armenian",["hy"]],["არა","Georgian",["ka"]],["Ez","Basque",["eu"]],["No","Catalan",["ca"]],["No","Aragonese",["an"]],["Non","Galician",["gl"]],["Non","Occitan",["oc"]],["Nò","Corsican",["co"]],["No","Sicilian",["scn"]],["No","Sardinian",["sc"]],["Na","Romansh",["rm"]],["Na","Welsh",["cy"]],["Níl","Irish",["ga"]],["Chan eil","Scottish Gaelic",["gd"]],["Nann","Breton",["br"]],["Na","Cornish",["kw"]],["Nei","Icelandic",["is"]],["Nei","Faroese",["fo"]],["Nei","Norwegian",["nb","no","nn"]],["Nej","Swedish",["sv"]],["Nej","Danish",["da"]],["Neen","Luxembourgish",["lb"]],["Nee","Frisian",["fy"]],["Nee","Low German",["nds"]],["Nee","Afrikaans",["af"]],["ניין","Yiddish",["yi"]],["Naamik","Greenlandic",["kl"]],["ʻAʻole","Hawaiian",["haw"]],["Kāo","Māori",["mi"]],["Leai","Samoan",["sm"]],["ʻIkai","Tongan",["to"]],["Sega","Fijian",["fj"]],["Tidak","Indonesian",["id"]],["Tidak","Malay",["ms"]],["Ora","Javanese",["jv"]],["Henteu","Sundanese",["su"]],["Hindi","Filipino",["fil","tl"]],["Dili","Cebuano",["ceb"]],["Lae","Tetum",["tet"]],["Tsia","Malagasy",["mg"]],["Không","Vietnamese",["vi"]],["ไม่","Thai",["th"]],["ບໍ່","Lao",["lo"]],["ទេ","Khmer",["km"]],["မဟုတ်ဘူး","Burmese",["my"]],["Nogat","Tok Pisin",["tpi"]],["አይ","Amharic",["am"]],["ኣይኮነን","Tigrinya",["ti"]],["Lakki","Oromo",["om"]],["Hapana","Swahili",["sw"]],["Nnyaa","Setswana",["tn"]],["Hayi","Xhosa",["xh"]],["Kwete","Shona",["sn"]],["Maya","Somali",["so"]],["A'a","Hausa",["ha"]],["Rárá","Yoruba",["yo"]],["Mba","Igbo",["ig"]],["Oya","Kinyarwanda",["rw"]],["Ayi","Chichewa",["ny"]],["Te","Lingala",["ln"]],["Daabi","Twi",["ak","tw"]],["Nedda","Luganda",["lg"]],["Déedéet","Wolof",["wo"]],["Non","Haitian Creole",["ht"]],["No","Papiamento",["pap"]],["Mana","Quechua",["qu"]],["Janiwa","Aymara",["ay"]],["Nahániri","Guarani",["gn"]],["Ahmo","Nahuatl",["nci"]],["Ꮭ","Cherokee",["chr"]],["Dooda","Navajo",["nv"]],["Nā","Old English",["ang"]],["Ne","Esperanto",["eo"]],["No","Ido",["io"]],["No","Interlingua",["ia"]],["Ala","Toki Pona",["tok"]],["ghobe'","Klingon",["tlh"]],["Lá","Quenya (Elvish)",["qya"]]]</script>
+<script src="official.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),b=$('b');
+const WHO=[['john','John'],['jacob','Jacob'],['emma','Emma'],['mia','Mia'],['max','Max'],['giant','Giant']],sounds=window.VOICES={};
+let list,rows,bag=[],last,ctx,src,turn=0,loadErr,pick='random',who='john',mine=[],hits=[],at=0,official=[],admin=false,shown,turns={};
+const store={get:k=>{try{return localStorage.getItem(k)}catch{}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}}};
+const read=k=>{try{return JSON.parse(store.get(k))}catch{}};
+const el=(t,txt,o={})=>Object.assign(document.createElement(t),{textContent:txt??''},o);
+const plain=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const audio=()=>{ctx??=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume();return ctx};
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+const btn=(t,f,c='')=>{const x=el('button',t,{className:'k '+c,type:'button'});x.onclick=()=>f(x);return x};
+const sure=(x,f)=>{if(x.textContent!=='Sure?'){x.textContent='Sure?';x.classList.add('red');return}f()};
+// Countries people may type instead of a language.
+const LAND={Hebrew:'israel',English:'usa america uk england britain australia',Arabic:'egypt saudi arabia jordan lebanon syria iraq morocco palestine uae',Spanish:'spain mexico argentina colombia chile peru',Portuguese:'portugal brazil',French:'france',German:'germany austria',Italian:'italy',Dutch:'netherlands holland belgium',Japanese:'japan','Mandarin Chinese':'china taiwan',Cantonese:'hong kong macau',Korean:'korea',Hindi:'india',Bengali:'bangladesh',Urdu:'pakistan',Sinhala:'sri lanka',Persian:'iran farsi',Pashto:'afghanistan',Turkish:'turkey turkiye',Greek:'greece cyprus',Amharic:'ethiopia',Tigrinya:'eritrea',Swahili:'kenya tanzania',Filipino:'philippines tagalog',Indonesian:'indonesia',Malay:'malaysia',Vietnamese:'vietnam',Thai:'thailand',Burmese:'myanmar burma',Khmer:'cambodia',Danish:'denmark',Swedish:'sweden',Norwegian:'norway',Finnish:'finland',Icelandic:'iceland',Polish:'poland',Czech:'czechia',Hungarian:'hungary',Ukrainian:'ukraine',Russian:'russia',Georgian:'georgia',Armenian:'armenia',Welsh:'wales',Irish:'ireland','Scottish Gaelic':'scotland',Afrikaans:'south africa',Māori:'new zealand',Klingon:'star trek','Quenya (Elvish)':'lord of the rings tolkien elf',Guarani:'paraguay',Somali:'somalia',Croatian:'croatia',Serbian:'serbia'};
+
+const load=()=>(window.CLIPS?Promise.resolve(window.CLIPS):fetch('langs.json').then(r=>{if(!r.ok)throw 0;return r.json()})).then(j=>{list=j;setup()});
+const show=(w,l)=>{$('w').textContent=w||'';$('l').textContent=l||''};
+const lang=()=>list?.find(e=>e[1]===pick);
+const setPick=p=>{
+  pick=p;store.set('no-pick',p);const e=lang();
+  $('pick').textContent=p==='random'?'Random language':p==='mine'?'My nos':p;
+  shown=e;e?show(e[0],e[1]):show();
+};
+
+/* playing */
+const pickOne=()=>{
+  if(!bag.length){
+    bag=[...list];
+    for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}
+    if(bag.at(-1)===last)bag.unshift(bag.pop());
+  }
+  return last=bag.pop();
+};
+const clip=async(data,t,big)=>{
+  const a=await audio().decodeAudioData(bytes(data));
+  if(t!==turn)return;
+  src=ctx.createBufferSource();src.buffer=a;
+  let out=src;
+  if(big){src.playbackRate.value=.62;const f=ctx.createBiquadFilter();f.type='lowshelf';f.frequency.value=200;f.gain.value=7;out=src.connect(f).connect(ctx.createDynamicsCompressor())}
+  out.connect(ctx.destination);src.start();
+};
+// With several recordings, each gets its turn.
+const next=(a,k)=>a[(turns[k]=(turns[k]??-1)+1)%a.length];
+const voiceFile=()=>{const f=who==='giant'?'jacob':who;return sounds[f]?Promise.resolve(sounds[f]):new Promise((ok,no)=>{const x=el('script','',{src:'voices/'+f+'.js'});x.onload=()=>ok(sounds[f]=window.VOICES[f]);x.onerror=()=>{x.remove();no()};document.head.append(x)})};
+const say=async(e,t)=>{
+  const off=official.filter(m=>m.lang===e[1]);
+  if(off.length)try{return await clip(next(off,e[1]).data,t,who==='giant')}catch{}
+  let d;try{d=(await voiceFile())[e[1]]}catch{}
+  if(t!==turn)return;
+  if(!d){$('l').textContent='The voice did not load. Press again.';return}
+  return clip(d,t,who==='giant');
+};
+const hush=()=>{turn++;try{src?.stop()}catch{}return turn};
+const press=async()=>{
+  const t=hush();audio();
+  if(loadErr){loadErr=0;ready=load().catch(()=>{loadErr=1})}
+  await ready;
+  if(t!==turn)return;
+  if(pick==='mine'&&mine.length){const m=next(mine,'mine');show(list?.find(e=>e[1]===m.lang)?.[0]||'No',m.name);return clip(m.data,t,who==='giant')}
+  if(!list)return show('…','Could not load. Press again.');
+  const e=lang()||pickOne();
+  shown=e;show(e[0],e[1]);say(e,t);
+};
+if(WHO.some(w=>w[0]===store.get('no-who')))who=store.get('no-who');
+$('who').append(...WHO.map(([k,n])=>el('option',n,{value:k})));$('who').value=who;
+$('who').onchange=()=>{who=$('who').value;store.set('no-who',who);const t=hush();audio();if(shown)say(shown,t)};
+voiceFile().catch(()=>{});
+
+/* choosing a language */
+const near=(a,c)=>{let p=[...Array(c.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=c.length;j++)n[j]=Math.min(n[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!==c[j-1]));p=n}return p[c.length]};
+const rank=(r,k)=>{
+  if(r.name.startsWith(k))return 0;
+  if(r.words.some(w=>w.startsWith(k)))return 1;
+  if(r.words.join(' ').includes(k))return 2;
+  if(k.length>3&&near(k,r.name.slice(0,k.length+1))<=2)return 3;
+  return 9;
+};
+const choose=p=>{setPick(p);$('ld').close();document.activeElement?.blur()};
+const item=(name,small,word,p)=>{const x=el('button'),n=el('span',name);if(small)n.append(el('small',small));x.append(n,el('b',word,{dir:'auto'}));x.onclick=()=>choose(p);hits.push(x);return x};
+const mark=()=>hits.forEach((x,i)=>{x.classList.toggle('on',i===at);if(i===at)x.scrollIntoView({block:'nearest'})});
+const draw=()=>{
+  if(!rows)return;
+  const k=plain($('q').value.trim()),R=$('res');hits=[];at=0;
+  const m=k?rows.map(r=>[rank(r,k),r]).filter(m=>m[0]<9).sort((x,y)=>x[0]-y[0]).map(m=>m[1]):rows;
+  R.replaceChildren(...(k?[]:[item('Random language','','','random'),...(mine.length?[item('My nos','','','mine')]:[])]),...m.map(r=>item(r.e[1],r.own,r.e[0],r.e[1])));
+  if(!hits.length)R.append(el('p','No language found. Try its name or a country.'));
+  R.scrollTop=0;if(k)mark();
+};
+$('pick').onclick=async()=>{await ready;$('q').value='';draw();$('ld').showModal()};
+$('q').oninput=draw;
+$('q').onkeydown=e=>{
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&hits.length){e.preventDefault();at=(at+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;mark()}
+  else if(e.key==='Enter'){e.preventDefault();if($('q').value.trim()||at)hits[at]?.click()}
+};
+const setup=()=>{
+  const dn=l=>{try{return new Intl.DisplayNames([l],{type:'language',fallback:'none'})}catch{}};
+  const mineN=dn(navigator.language||'en'),heb=dn('he');
+  rows=list.map(e=>{const k=e[2][0].split('-')[0],get=d=>{try{return d?.of(k)||''}catch{return''}};
+    let own=Intl.DisplayNames?.supportedLocalesOf(k).length?get(dn(k)):'';
+    if(plain(own)===plain(e[1]))own='';
+    return{e,own,name:plain(e[1]),words:plain([e[1],own,get(mineN),get(heb),LAND[e[1]]||'',e[0]].join(' ')).split(/\s+/)}}).sort((x,y)=>x.e[1].localeCompare(y.e[1]));
+  const nav=(navigator.language||'en').toLowerCase();
+  home=list.find(e=>e[2].some(c=>nav===c||nav.startsWith(c+'-')))||list[0];
+  const old=store.get('no-pick')||(store.get('no-mode')==='choose'&&store.get('no-lang'))||'random';
+  setPick(old==='mine'&&mine.length||list.some(e=>e[1]===old)?old:'random');
+};
+
+/* my nos */
+mine=read('no-mine')||[];
+const keep=()=>store.set('no-mine',JSON.stringify(mine));
+const note=s=>$('msg').textContent=s;
+// Mono, silence trimmed, four seconds at most, evened volume, saved as WAV.
+const pack=async blob=>{
+  const a=await audio().decodeAudioData(await blob.arrayBuffer()),R=22050;
+  const o=new OfflineAudioContext(1,Math.max(1,Math.ceil(Math.min(a.duration,60)*R)),R),s=o.createBufferSource();
+  s.buffer=a;s.connect(o.destination);s.start();
+  let d=(await o.startRendering()).getChannelData(0),top=0;for(const v of d)top=Math.max(top,Math.abs(v));
+  if(top<.005)throw Error('silent');
+  let i=0,j=d.length-1;while(Math.abs(d[i])<top*.06)i++;while(Math.abs(d[j])<top*.03)j--;
+  d=d.slice(Math.max(0,i-R*.04|0),j+(R*.08|0)).slice(0,R*4);
+  const v=new DataView(new ArrayBuffer(44+d.length*2)),S=(p,t)=>[...t].forEach((c,n)=>v.setUint8(p+n,c.charCodeAt(0)));
+  S(0,'RIFF');v.setUint32(4,36+d.length*2,true);S(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,R,true);v.setUint32(28,R*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);S(36,'data');v.setUint32(40,d.length*2,true);
+  d.forEach((x,n)=>v.setInt16(44+n*2,x/top*.92*32767,true));
+  let t='';const u=new Uint8Array(v.buffer);for(let n=0;n<u.length;n+=8192)t+=String.fromCharCode(...u.subarray(n,n+8192));
+  return btoa(t);
+};
+const take=async blob=>{
+  note('Saving…');
+  try{
+    const data=await pack(blob),g=$('fl').value;let n=1;while(mine.some(m=>m.name===g+' no '+n))n++;
+    mine.unshift({id:Date.now().toString(36),name:g+' no '+n,lang:g,data});
+    note(keep()?'Saved.':'Added, but this browser has no room to keep it after you close the app.');
+    paint();clip(data,hush());
+  }catch(e){note(e.message==='silent'?'That recording is silent. Try again, closer to the microphone.':'That file could not be read as sound. Try an MP3, M4A or WAV.')}
+};
+const setOfficial=async(m,yes)=>{
+  official=official.filter(o=>o.id!==m.id);if(yes)official=[...official,{id:m.id,name:m.name,lang:m.lang||$('fl').value,data:m.data}];
+  if(!store.set('no-draft',JSON.stringify(official)))throw Error('Changed, but this browser has no room to keep it. Download official.js from Admin now.');
+};
+const paint=()=>{
+  if(rows&&!$('fl').options.length){$('fl').append(...rows.map(q=>el('option',q.e[1]+' ('+q.e[0]+')',{value:q.e[1]})))}
+  $('rows').replaceChildren(...mine.map(m=>{
+    const r=el('div','',{className:'row'}),n=el('input','',{className:'k',value:m.name,maxLength:30});
+    n.setAttribute('aria-label','Name');n.onchange=()=>{m.name=n.value.trim()||m.name;n.value=m.name;keep()};
+    r.append(n,btn('Play',()=>clip(m.data,hush())),btn('Delete',x=>sure(x,()=>{mine=mine.filter(y=>y!==m);keep();if(!mine.length&&pick==='mine')setPick('random');note('Deleted.');paint()})));
+    if(window===top)r.append(btn('Save file',()=>{const u=URL.createObjectURL(new Blob([bytes(m.data)],{type:'audio/wav'}));el('a','',{href:u,download:m.name.replace(/[^\p{L}\p{N} _-]/gu,'')+'.wav'}).click();setTimeout(()=>URL.revokeObjectURL(u),5000)}));
+    if(admin){const s=el('select','',{className:'k'});s.setAttribute('aria-label','Who hears it');s.append(el('option','Just for me',{value:''}),el('option','Official, for everyone',{value:'1'}));s.value=official.some(o=>o.id===m.id)?'1':'';
+      s.onchange=async()=>{const yes=!!s.value;s.disabled=true;try{await setOfficial(m,yes);note(yes?m.name+' is official on this device. Open Admin to publish it for everyone.':m.name+' is just for you now.')}catch(e){note(e.message)}paint()};r.append(s)}
+    return r}));
+  $('pub').hidden=!changed();$('af').hidden=admin;$('on').hidden=!admin;
+  $('offs').replaceChildren(...official.map(o=>{const r=el('div','',{className:'row'}),say=e=>$('am').textContent=e;
+    r.append(el('span',o.name),btn('Play',()=>clip(o.data,hush()).catch(()=>say('That recording could not be played.'))),btn('Remove',x=>sure(x,async()=>{try{await setOfficial(o,false);say('Removed on this device. Download the new file to publish the change.')}catch(e){say(e.message)}paint()})));
+    return r}));
+};
+$('mb').onclick=async()=>{await ready;note('');paint();if(!$('fl').dataset.s&&rows){$('fl').value=(lang()||home)[1];$('fl').dataset.s=1}$('md').showModal()};
+
+/* admin */
+const PASS='89cfcea2d8153d7140d109748e730d2d783e4f8430dc0e6ff433d482a487b5d2';
+const setAdmin=v=>{admin=v;$('ab').textContent=v?'Admin on':'Admin';$('am').textContent=v?'You’re in. Open My nos to make a recording official.'+(official.length?' Official now:':''):'';paint()};
+$('ab').onclick=()=>{setAdmin(admin);$('pi').value='';$('ad').showModal()};
+$('out').onclick=()=>{setAdmin(false);$('ad').close()};
+$('af').onsubmit=async e=>{
+  e.preventDefault();
+  const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('pi').value.replace(/\D/g,''))))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  $('pi').value='';h===PASS?setAdmin(true):$('am').textContent='Wrong code.';
+};
+// Official recordings live in official.js, next to this page. An admin edits a draft here, then uploads the new file.
+const filed=Array.isArray(window.OFFICIAL)?window.OFFICIAL:[],draft=read('no-draft');
+if(draft&&JSON.stringify(draft)===JSON.stringify(filed)){try{localStorage.removeItem('no-draft')}catch{}}
+official=draft||filed;
+const changed=()=>JSON.stringify(official)!==JSON.stringify(filed);
+$('dl').onclick=()=>{const u=URL.createObjectURL(new Blob(['window.OFFICIAL='+JSON.stringify(official).replace(/</g,'\\u003c')+';\n'],{type:'text/javascript'}));el('a','',{href:u,download:'official.js'}).click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
+const pol=document.permissionsPolicy||document.featurePolicy;
+const mic=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&window===top&&(!pol||pol.allowsFeature('microphone')));
+const phone=matchMedia('(pointer:coarse)').matches;
+$('rec').hidden=!mic;$('cap').hidden=mic||!phone;
+let mr;
+const stop=()=>{if(mr?.state==='recording')mr.stop()};
+$('rec').onclick=async()=>{
+  if(mr){stop();return}
+  hush();
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[];
+    const m=mr=new MediaRecorder(st),end=setTimeout(stop,5000);
+    m.ondataavailable=e=>parts.push(e.data);
+    m.onstop=()=>{clearTimeout(end);st.getTracks().forEach(t=>t.stop());mr=null;$('rec').textContent='Record';take(new Blob(parts,{type:m.mimeType}))};
+    m.start();$('rec').textContent='Stop';note('Listening… say no!');
+  }catch{mr=null;note('The microphone is blocked. Allow it in your browser, or add a sound file.')}
+};
+$('cap').onclick=()=>$('f1').click();$('add').onclick=()=>$('f2').click();
+for(const f of [$('f1'),$('f2')])f.onchange=()=>{if(f.files[0])take(f.files[0]);f.value=''};
+
+document.querySelectorAll('.x').forEach(x=>x.onclick=()=>x.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('md').onclose=()=>stop();
+b.onclick=press;
+addEventListener('keydown',e=>{
+  if((e.key!==' '&&e.key!=='Enter')||document.querySelector('dialog[open]'))return;
+  const a=document.activeElement;
+  if(a!==b&&a!==document.body)return;
+  if(e.repeat){e.preventDefault();return}
+  b.classList.add('down');
+  if(a!==b){e.preventDefault();press()}
+});
+addEventListener('keyup',()=>b.classList.remove('down'));
+var home,ready=load().catch(()=>{loadErr=1});
+}
+</script>
+</body>
+</html>
