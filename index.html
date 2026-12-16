@@ -77,8 +77,8 @@ input.k{width:100%}
 <script>
 {
 const $=i=>document.getElementById(i),b=$('b');
-const WHO=[['john','John'],['jacob','Jacob'],['emma','Emma'],['mia','Mia'],['max','Max'],['giant','Giant']],sounds=window.VOICES={};
-let list,rows,bag=[],last,ctx,src,turn=0,loadErr,pick='random',who='john',mine=[],hits=[],at=0,official=[],admin=false,shown,turns={};
+const sounds=window.VOICES={};
+let list,rows,bag=[],last,ctx,src,turn=0,loadErr,pick='random',who='john',mine=[],hits=[],at=0,official=[],admin=false,shown;
 const store={get:k=>{try{return localStorage.getItem(k)}catch{}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}}};
 const read=k=>{try{return JSON.parse(store.get(k))}catch{}};
 const el=(t,txt,o={})=>Object.assign(document.createElement(t),{textContent:txt??''},o);
@@ -95,12 +95,13 @@ const show=(w,l)=>{$('w').textContent=w||'';$('l').textContent=l||''};
 const lang=()=>list?.find(e=>e[1]===pick);
 const setPick=p=>{
   pick=p;store.set('no-pick',p);const e=lang();
-  $('pick').textContent=p==='random'?'Random language':p==='mine'?'My nos':p;
+  $('pick').textContent=p==='random'?'Random language':p;
   shown=e;e?show(e[0],e[1]):show();
 };
 
 /* playing */
 const pickOne=()=>{
+  if(who.startsWith('me')){const a=list.filter(own),b=a.filter(e=>e!==last);return last=(b.length?b:a)[Math.random()*(b.length||a.length)|0]||list[0]}
   if(!bag.length){
     bag=[...list];
     for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}
@@ -116,16 +117,32 @@ const clip=async(data,t,big)=>{
   if(big){src.playbackRate.value=.62;const f=ctx.createBiquadFilter();f.type='lowshelf';f.frequency.value=200;f.gain.value=7;out=src.connect(f).connect(ctx.createDynamicsCompressor())}
   out.connect(ctx.destination);src.start();
 };
-// With several recordings, each gets its turn.
-const next=(a,k)=>a[(turns[k]=(turns[k]??-1)+1)%a.length];
-const voiceFile=()=>{const f=who==='giant'?'jacob':who;return sounds[f]?Promise.resolve(sounds[f]):new Promise((ok,no)=>{const x=el('script','',{src:'voices/'+f+'.js'});x.onload=()=>ok(sounds[f]=window.VOICES[f]);x.onerror=()=>{x.remove();no()};document.head.append(x)})};
+// The voice menu. Normal is the official recordings, so it only appears once there is one.
+const menu=()=>{
+  const o=[...(official.length?[['normal','Normal'],['normal-giant','Giant normal']]:[]),['john','John'],['jacob','Jacob'],['emma','Emma'],['mia','Mia'],['max','Max'],['giant','Giant'],['me','Me'],...(mine.length?[['me-giant','Giant me']]:[])];
+  const saved=store.get('no-who');
+  who=o.some(x=>x[0]===saved)?saved:official.length?'normal':'john';
+  $('who').replaceChildren(...o.map(([k,n])=>el('option',n,{value:k})));$('who').value=who;
+};
+const own=e=>mine.find(m=>m.lang===e[1]);
+const voiceFile=f=>sounds[f]?Promise.resolve(sounds[f]):new Promise((ok,no)=>{const x=el('script','',{src:'voices/'+f+'.js'});x.onload=()=>ok(sounds[f]=window.VOICES[f]);x.onerror=()=>{x.remove();no()};document.head.append(x)});
 const say=async(e,t)=>{
-  const off=official.filter(m=>m.lang===e[1]);
-  if(off.length)try{return await clip(next(off,e[1]).data,t,who==='giant')}catch{}
-  let d;try{d=(await voiceFile())[e[1]]}catch{}
+  const big=who.endsWith('giant');
+  if(who.startsWith('me')){
+    const m=own(e);
+    if(!m){$('l').textContent=e[1]+': not recorded yet. Add it in My nos.';return}
+    return clip(m.data,t,big);
+  }
+  let f=who==='giant'?'jacob':who;
+  if(who.startsWith('normal')){
+    const m=official.find(x=>x.lang===e[1]);
+    if(m)try{return await clip(m.data,t,big)}catch{}
+    f='john'; // languages with no official recording yet
+  }
+  let d;try{d=(await voiceFile(f))[e[1]]}catch{}
   if(t!==turn)return;
   if(!d){$('l').textContent='The voice did not load. Press again.';return}
-  return clip(d,t,who==='giant');
+  return clip(d,t,big);
 };
 const hush=()=>{turn++;try{src?.stop()}catch{}return turn};
 const press=async()=>{
@@ -133,15 +150,16 @@ const press=async()=>{
   if(loadErr){loadErr=0;ready=load().catch(()=>{loadErr=1})}
   await ready;
   if(t!==turn)return;
-  if(pick==='mine'&&mine.length){const m=next(mine,'mine');show(list?.find(e=>e[1]===m.lang)?.[0]||'No',m.name);return clip(m.data,t,who==='giant')}
   if(!list)return show('…','Could not load. Press again.');
+  if(who.startsWith('me')&&!mine.length)return openMine();
   const e=lang()||pickOne();
   shown=e;show(e[0],e[1]);say(e,t);
 };
-if(WHO.some(w=>w[0]===store.get('no-who')))who=store.get('no-who');
-$('who').append(...WHO.map(([k,n])=>el('option',n,{value:k})));$('who').value=who;
-$('who').onchange=()=>{who=$('who').value;store.set('no-who',who);const t=hush();audio();if(shown)say(shown,t)};
-voiceFile().catch(()=>{});
+$('who').onchange=()=>{
+  who=$('who').value;store.set('no-who',who);const t=hush();audio();
+  if(who.startsWith('me')&&!mine.length)return openMine();
+  if(shown)say(shown,t);
+};
 
 /* choosing a language */
 const near=(a,c)=>{let p=[...Array(c.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=c.length;j++)n[j]=Math.min(n[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!==c[j-1]));p=n}return p[c.length]};
@@ -159,7 +177,7 @@ const draw=()=>{
   if(!rows)return;
   const k=plain($('q').value.trim()),R=$('res');hits=[];at=0;
   const m=k?rows.map(r=>[rank(r,k),r]).filter(m=>m[0]<9).sort((x,y)=>x[0]-y[0]).map(m=>m[1]):rows;
-  R.replaceChildren(...(k?[]:[item('Random language','','','random'),...(mine.length?[item('My nos','','','mine')]:[])]),...m.map(r=>item(r.e[1],r.own,r.e[0],r.e[1])));
+  R.replaceChildren(...(k?[]:[item('Random language','','','random')]),...m.map(r=>item(r.e[1],r.own,r.e[0],r.e[1])));
   if(!hits.length)R.append(el('p','No language found. Try its name or a country.'));
   R.scrollTop=0;if(k)mark();
 };
@@ -179,7 +197,7 @@ const setup=()=>{
   const nav=(navigator.language||'en').toLowerCase();
   home=list.find(e=>e[2].some(c=>nav===c||nav.startsWith(c+'-')))||list[0];
   const old=store.get('no-pick')||(store.get('no-mode')==='choose'&&store.get('no-lang'))||'random';
-  setPick(old==='mine'&&mine.length||list.some(e=>e[1]===old)?old:'random');
+  setPick(list.some(e=>e[1]===old)?old:'random');
 };
 
 /* my nos */
@@ -204,14 +222,15 @@ const pack=async blob=>{
 const take=async blob=>{
   note('Saving…');
   try{
-    const data=await pack(blob),g=$('fl').value;let n=1;while(mine.some(m=>m.name===g+' no '+n))n++;
-    mine.unshift({id:Date.now().toString(36),name:g+' no '+n,lang:g,data});
-    note(keep()?'Saved.':'Added, but this browser has no room to keep it after you close the app.');
-    paint();clip(data,hush());
+    const data=await pack(blob),g=$('fl').value,before=mine.some(m=>m.lang===g);
+    mine=[{id:Date.now().toString(36),name:g+' no',lang:g,data},...mine.filter(m=>m.lang!==g)];
+    note(keep()?(before?'Saved. It replaced your old '+g+' one.':'Saved. Pick “Me” in the voice menu to use it.'):'Added, but this browser has no room to keep it after you close the app.');
+    menu();paint();clip(data,hush());
   }catch(e){note(e.message==='silent'?'That recording is silent. Try again, closer to the microphone.':'That file could not be read as sound. Try an MP3, M4A or WAV.')}
 };
 const setOfficial=async(m,yes)=>{
-  official=official.filter(o=>o.id!==m.id);if(yes)official=[...official,{id:m.id,name:m.name,lang:m.lang||$('fl').value,data:m.data}];
+  official=official.filter(o=>o.id!==m.id&&!(yes&&o.lang===m.lang));if(yes)official=[...official,{id:m.id,name:m.name,lang:m.lang||$('fl').value,data:m.data}];
+  menu();
   if(!store.set('no-draft',JSON.stringify(official)))throw Error('Changed, but this browser has no room to keep it. Download official.js from Admin now.');
 };
 const paint=()=>{
@@ -219,7 +238,7 @@ const paint=()=>{
   $('rows').replaceChildren(...mine.map(m=>{
     const r=el('div','',{className:'row'}),n=el('input','',{className:'k',value:m.name,maxLength:30});
     n.setAttribute('aria-label','Name');n.onchange=()=>{m.name=n.value.trim()||m.name;n.value=m.name;keep()};
-    r.append(n,btn('Play',()=>clip(m.data,hush())),btn('Delete',x=>sure(x,()=>{mine=mine.filter(y=>y!==m);keep();if(!mine.length&&pick==='mine')setPick('random');note('Deleted.');paint()})));
+    r.append(n,btn('Play',()=>clip(m.data,hush())),btn('Delete',x=>sure(x,()=>{mine=mine.filter(y=>y!==m);keep();menu();note('Deleted.');paint()})));
     if(window===top)r.append(btn('Save file',()=>{const u=URL.createObjectURL(new Blob([bytes(m.data)],{type:'audio/wav'}));el('a','',{href:u,download:m.name.replace(/[^\p{L}\p{N} _-]/gu,'')+'.wav'}).click();setTimeout(()=>URL.revokeObjectURL(u),5000)}));
     if(admin){const s=el('select','',{className:'k'});s.setAttribute('aria-label','Who hears it');s.append(el('option','Just for me',{value:''}),el('option','Official, for everyone',{value:'1'}));s.value=official.some(o=>o.id===m.id)?'1':'';
       s.onchange=async()=>{const yes=!!s.value;s.disabled=true;try{await setOfficial(m,yes);note(yes?m.name+' is official on this device. Open Admin to publish it for everyone.':m.name+' is just for you now.')}catch(e){note(e.message)}paint()};r.append(s)}
@@ -229,7 +248,8 @@ const paint=()=>{
     r.append(el('span',o.name),btn('Play',()=>clip(o.data,hush()).catch(()=>say('That recording could not be played.'))),btn('Remove',x=>sure(x,async()=>{try{await setOfficial(o,false);say('Removed on this device. Download the new file to publish the change.')}catch(e){say(e.message)}paint()})));
     return r}));
 };
-$('mb').onclick=async()=>{await ready;note('');paint();if(!$('fl').dataset.s&&rows){$('fl').value=(lang()||home)[1];$('fl').dataset.s=1}$('md').showModal()};
+const openMine=async()=>{await ready;note('');paint();if(!$('fl').dataset.s&&rows){$('fl').value=(lang()||home)[1];$('fl').dataset.s=1}$('md').showModal()};
+$('mb').onclick=openMine;
 
 /* admin */
 const PASS='89cfcea2d8153d7140d109748e730d2d783e4f8430dc0e6ff433d482a487b5d2';
@@ -272,7 +292,7 @@ document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if
 $('md').onclose=()=>stop();
 b.onclick=press;
 addEventListener('keydown',e=>{
-  if((e.key!==' '&&e.key!=='Enter')||document.querySelector('dialog[open]'))return;
+  if(e.defaultPrevented||(e.key!==' '&&e.key!=='Enter')||document.querySelector('dialog[open]'))return;
   const a=document.activeElement;
   if(a!==b&&a!==document.body)return;
   if(e.repeat){e.preventDefault();return}
@@ -280,6 +300,7 @@ addEventListener('keydown',e=>{
   if(a!==b){e.preventDefault();press()}
 });
 addEventListener('keyup',()=>b.classList.remove('down'));
+menu();voiceFile(who==='giant'?'jacob':/^(me|normal)/.test(who)?'john':who).catch(()=>{});
 var home,ready=load().catch(()=>{loadErr=1});
 }
 </script>
